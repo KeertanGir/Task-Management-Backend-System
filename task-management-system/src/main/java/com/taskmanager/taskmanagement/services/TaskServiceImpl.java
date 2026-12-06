@@ -5,6 +5,7 @@ import com.taskmanager.taskmanagement.dtos.TaskResponseDto;
 import com.taskmanager.taskmanagement.entities.Task;
 import com.taskmanager.taskmanagement.enums.Priority;
 import com.taskmanager.taskmanagement.enums.TaskStatus;
+import com.taskmanager.taskmanagement.exceptions.TaskNotFoundException;
 import com.taskmanager.taskmanagement.repositories.TaskRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -47,7 +48,7 @@ public class TaskServiceImpl implements TaskService{
     public TaskResponseDto updateTask(Long id, TaskRequestDto taskRequestDto) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(()
-                        -> new RuntimeException("Task not found with ID: " + id) );
+                        -> new TaskNotFoundException("Task not found with ID: " + id) );
 
         task.setTitle(taskRequestDto.getTitle());
         task.setDescription(taskRequestDto.getDescription());
@@ -69,7 +70,7 @@ public class TaskServiceImpl implements TaskService{
     public TaskResponseDto getTaskById(Long id) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(()
-                        -> new RuntimeException("Task not found with ID: " + id) );
+                        -> new TaskNotFoundException("Task not found with ID: " + id) );
 
         return mapToResponse(task);
     }
@@ -79,7 +80,7 @@ public class TaskServiceImpl implements TaskService{
     public void deleteTask(Long id) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(()
-                        -> new RuntimeException("Task not found with ID: " + id) );
+                        -> new TaskNotFoundException("Task not found with ID: " + id) );
 
         taskRepository.deleteById(id);
 

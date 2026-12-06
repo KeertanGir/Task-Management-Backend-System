@@ -3,6 +3,7 @@ package com.taskmanager.taskmanagement.controllers;
 import com.taskmanager.taskmanagement.dtos.TaskRequestDto;
 import com.taskmanager.taskmanagement.dtos.TaskResponseDto;
 import com.taskmanager.taskmanagement.services.TaskService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,14 +20,14 @@ public class TaskController {
     private final TaskService taskService;
 
     @PostMapping
-    public ResponseEntity<TaskResponseDto> createTask(@RequestBody TaskRequestDto taskRequestDto){
+    public ResponseEntity<TaskResponseDto> createTask(@Valid @RequestBody TaskRequestDto taskRequestDto){
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").build().toUri();
         taskService.createTask(taskRequestDto);
         return ResponseEntity.created(location).build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TaskResponseDto>  updateTask(@PathVariable Long id, @RequestBody TaskRequestDto taskRequestDto){
+    public ResponseEntity<TaskResponseDto>  updateTask(@PathVariable Long id,@Valid @RequestBody TaskRequestDto taskRequestDto){
         return ResponseEntity.ok(taskService.updateTask(id, taskRequestDto));
     }
 
